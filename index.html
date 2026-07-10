@@ -9,6 +9,7 @@
 <body>
   <div class="container">
     <header>
+      <div class="logo">💰</div>
       <h1>销售数据收集</h1>
       <p>在浏览器里直接录入、查看和管理销售数据</p>
     </header>
@@ -16,14 +17,17 @@
     <section class="summary">
       <div class="card">
         <div class="stat">
+          <span class="stat-icon">💵</span>
           <span class="stat-value" id="totalReceipt">0</span>
           <span class="stat-label">总实收</span>
         </div>
         <div class="stat">
+          <span class="stat-icon">📦</span>
           <span class="stat-value" id="totalQty">0</span>
           <span class="stat-label">总销量</span>
         </div>
         <div class="stat">
+          <span class="stat-icon">📝</span>
           <span class="stat-value" id="recordCount">0</span>
           <span class="stat-label">记录数</span>
         </div>
@@ -31,52 +35,83 @@
     </section>
 
     <section class="form-section card">
-      <h2 id="formTitle">录入销售</h2>
+      <h2 id="formTitle"><span class="section-icon">✏️</span> 录入销售</h2>
       <form id="saleForm">
         <input type="hidden" id="editId" />
 
         <div class="form-row">
           <div class="form-group">
             <label for="store">门店名称 *</label>
-            <input type="text" id="store" placeholder="例如：旗舰店" required />
+            <input type="text" id="store" placeholder="请输入门店" required />
           </div>
           <div class="form-group">
-            <label for="product">产品名称 *</label>
-            <input type="text" id="product" placeholder="例如：拿铁" required />
+            <label for="saleDate">销售日期 *</label>
+            <input type="date" id="saleDate" required />
           </div>
         </div>
 
         <div class="form-row">
-          <div class="form-group">
-            <label for="price">产品标价 *</label>
-            <input type="number" id="price" step="0.01" placeholder="0.00" required />
+          <div class="form-group" style="flex: 2 1 400px;">
+            <label for="notes">备注</label>
+            <input type="text" id="notes" placeholder="选填" />
           </div>
-          <div class="form-group">
-            <label for="discount">产品折扣</label>
-            <input type="number" id="discount" step="0.01" placeholder="1.00（无折扣）" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group product-grid-group">
+            <div class="group-header">
+              <label>Group 1</label>
+              <div class="group-discount">
+                <span>折扣</span>
+                <input type="number" id="group1Discount" step="0.01" value="0.28" />
+              </div>
+            </div>
+            <div class="product-grid" id="group1Grid"></div>
           </div>
-          <div class="form-group">
-            <label for="quantity">销售数量 *</label>
-            <input type="number" id="quantity" step="1" placeholder="0" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group product-grid-group">
+            <div class="group-header">
+              <label>Group 2</label>
+              <div class="group-discount">
+                <span>折扣</span>
+                <input type="number" id="group2Discount" step="0.01" value="1" />
+              </div>
+            </div>
+            <div class="product-grid" id="group2Grid"></div>
           </div>
-          <div class="form-group">
-            <label for="receipt">实际收款</label>
-            <input type="number" id="receipt" step="0.01" placeholder="自动计算" />
-            <div class="input-hint">
-              <span>实际收款 = 产品标价 × 折扣 × 数量</span>
-              <a href="#" id="autoCalcLink" style="display:none">恢复自动计算</a>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group product-grid-group">
+            <div class="group-header">
+              <label>Group 3</label>
+              <div class="group-discount">
+                <span>折扣</span>
+                <input type="number" id="group3Discount" step="0.01" value="0.35" />
+              </div>
+            </div>
+            <div class="product-grid" id="group3Grid"></div>
+            <div class="custom-option">
+              <label>私人订制</label>
+              <div class="custom-fields">
+                <input type="text" id="customProductName" placeholder="产品名称" />
+                <input type="number" id="customPrice" step="0.01" min="0" placeholder="价格" />
+                <input type="number" id="customQty" step="1" min="0" placeholder="数量" />
+              </div>
             </div>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="saleDate">销售日期 *</label>
-            <input type="date" id="saleDate" required />
-          </div>
-          <div class="form-group" style="flex: 2 1 400px;">
-            <label for="notes">备注</label>
-            <input type="text" id="notes" placeholder="选填" />
+            <label for="receipt">实际收款</label>
+            <input type="number" id="receipt" step="0.01" placeholder="自动计算" />
+            <div class="input-hint">
+              <span>实际收款 = Group1×折扣 + Group2×折扣 + (小周天+私人订制)×Group3折扣</span>
+              <a href="#" id="autoCalcLink" style="display:none">恢复自动计算</a>
+            </div>
           </div>
         </div>
 
@@ -89,7 +124,7 @@
 
     <section class="list-section card">
       <div class="list-header">
-        <h2>历史记录</h2>
+        <h2><span class="section-icon">📋</span> 历史记录</h2>
         <div class="list-actions">
           <input type="text" id="search" placeholder="搜索门店或产品..." />
           <button type="button" class="btn btn-secondary" id="exportBtn">导出 CSV</button>
